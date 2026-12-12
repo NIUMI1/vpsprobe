@@ -30,8 +30,8 @@ GH_BRANCH="main"
 R2_DOMAIN="https://pub-xxxxxxxx.r2.dev"   # 开了 R2 再改这里
 
 SOURCES=(
-  "https://cdn.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${GH_BRANCH}/vpsprobe.sh"
   "https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/${GH_BRANCH}/vpsprobe.sh"
+  "https://cdn.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@${GH_BRANCH}/vpsprobe.sh"
   "https://ghproxy.net/https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/${GH_BRANCH}/vpsprobe.sh"
   "https://gh-proxy.com/https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/${GH_BRANCH}/vpsprobe.sh"
 )

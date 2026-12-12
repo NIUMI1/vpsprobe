@@ -27,8 +27,8 @@ done
 # 按顺序尝试，第一个成功即停
 # 发布前把 USER/REPO 换成你自己的
 # ---------------------------------------------------------------------------
-GH_USER="USER"
-GH_REPO="REPO"
+GH_USER="NIUMI1"
+GH_REPO="vpsprobe"
 R2_DOMAIN="https://pub-xxxxxxxx.r2.dev"
 
 SOURCES=(

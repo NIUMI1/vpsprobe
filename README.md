@@ -1,74 +1,56 @@
 # vpsprobe
 
-VPS / 机场节点 / 邮局体检脚本。纯 bash，核心功能零依赖。
-
-## 快速开始
-
+VPS / 鏈哄満鑺傜偣 / 閭眬浣撴鑴氭湰銆傜函 bash锛屾牳蹇冨姛鑳介浂渚濊禆銆?
+## 蹇€熷紑濮?
 ```bash
-# 安装（多源自动回退）
-bash <(curl -fsSL https://cdn.jsdelivr.net/gh/USER/REPO@main/install.sh)
+# 瀹夎锛堝婧愯嚜鍔ㄥ洖閫€锛?bash <(curl -fsSL https://cdn.jsdelivr.net/gh/NIUMI1/vpsprobe@main/install.sh)
 
-# 直接跑，不安装
-bash <(curl -fsSL https://cdn.jsdelivr.net/gh/USER/REPO@main/vpsprobe.sh)
+# 鐩存帴璺戯紝涓嶅畨瑁?bash <(curl -fsSL https://cdn.jsdelivr.net/gh/NIUMI1/vpsprobe@main/vpsprobe.sh)
 ```
 
-## 用法
+## 鐢ㄦ硶
 
 ```bash
-vpsprobe                       # 快速：系统/CPU/磁盘/延迟丢包/TCP延迟/IP/带宽
-vpsprobe -a                    # 全量：+回程路由 +流媒体 +邮件端口 +黑名单
-vpsprobe --no-net              # 跳过带宽测试（省流量）
-vpsprobe --ping 30             # 延迟采样次数（默认 10）
-vpsprobe --long                # 长时间丢包监测（60 采样，看晚高峰稳定性）
-vpsprobe --mail                # 邮件端口 25/465/587 + PTR + 黑名单
-vpsprobe --route               # 回程路由（NextTrace）
-vpsprobe --media               # 流媒体/AI 解锁
-vpsprobe --json out.json       # 输出 JSON，便于批量对比
-vpsprobe --version
+vpsprobe                       # 蹇€燂細绯荤粺/CPU/纾佺洏/寤惰繜涓㈠寘/TCP寤惰繜/IP/甯﹀
+vpsprobe -a                    # 鍏ㄩ噺锛?鍥炵▼璺敱 +娴佸獟浣?+閭欢绔彛 +榛戝悕鍗?vpsprobe --no-net              # 璺宠繃甯﹀娴嬭瘯锛堢渷娴侀噺锛?vpsprobe --ping 30             # 寤惰繜閲囨牱娆℃暟锛堥粯璁?10锛?vpsprobe --long                # 闀挎椂闂翠涪鍖呯洃娴嬶紙60 閲囨牱锛岀湅鏅氶珮宄扮ǔ瀹氭€э級
+vpsprobe --mail                # 閭欢绔彛 25/465/587 + PTR + 榛戝悕鍗?vpsprobe --route               # 鍥炵▼璺敱锛圢extTrace锛?vpsprobe --media               # 娴佸獟浣?AI 瑙ｉ攣
+vpsprobe --json out.json       # 杈撳嚭 JSON锛屼究浜庢壒閲忓姣?vpsprobe --version
 ```
 
-## 检测项
+## 妫€娴嬮」
 
-| 模块 | 内容 |
+| 妯″潡 | 鍐呭 |
 |---|---|
-| 系统 | 发行版、内核、架构、虚拟化、CPU 型号/主频、内存、Swap、磁盘 |
-| CPU | sysbench 单核/多核 events/s |
-| 磁盘 | 顺序读写 1M、4K 随机读写（O_DIRECT） |
-| 延迟 | ICMP min/avg/max/mdev（抖动）+ 丢包分级 |
-| TCP | 三次握手耗时，绕开 ICMP 限速，更贴近真实代理体验 |
-| 带宽 | curl 下载 Cloudflare / 阿里云 / 腾讯云镜像 |
-| IP | ip-api 标记（代理/机房/移动）、ipinfo 类型、PTR 反解 |
-| 纯净度 | Spamhaus / SpamCop / Barracuda / SORBS 四路 DNSBL |
-| 邮局 | 25/587/465 出站连通性、本地监听、25 banner |
-| 路由 | NextTrace 三网回程（可选） |
-| 流媒体 | YouTube Premium 区域、Netflix、ChatGPT 区域（可选） |
+| 绯荤粺 | 鍙戣鐗堛€佸唴鏍搞€佹灦鏋勩€佽櫄鎷熷寲銆丆PU 鍨嬪彿/涓婚銆佸唴瀛樸€丼wap銆佺鐩?|
+| CPU | sysbench 鍗曟牳/澶氭牳 events/s |
+| 纾佺洏 | 椤哄簭璇诲啓 1M銆?K 闅忔満璇诲啓锛圤_DIRECT锛?|
+| 寤惰繜 | ICMP min/avg/max/mdev锛堟姈鍔級+ 涓㈠寘鍒嗙骇 |
+| TCP | 涓夋鎻℃墜鑰楁椂锛岀粫寮€ ICMP 闄愰€燂紝鏇磋创杩戠湡瀹炰唬鐞嗕綋楠?|
+| 甯﹀ | curl 涓嬭浇 Cloudflare / 闃块噷浜?/ 鑵捐浜戦暅鍍?|
+| IP | ip-api 鏍囪锛堜唬鐞?鏈烘埧/绉诲姩锛夈€乮pinfo 绫诲瀷銆丳TR 鍙嶈В |
+| 绾噣搴?| Spamhaus / SpamCop / Barracuda / SORBS 鍥涜矾 DNSBL |
+| 閭眬 | 25/587/465 鍑虹珯杩為€氭€с€佹湰鍦扮洃鍚€?5 banner |
+| 璺敱 | NextTrace 涓夌綉鍥炵▼锛堝彲閫夛級 |
+| 娴佸獟浣?| YouTube Premium 鍖哄煙銆丯etflix銆丆hatGPT 鍖哄煙锛堝彲閫夛級 |
 
-输出同时写 `/root/vpsprobe-YYYYmmdd-HHMM.md`，Markdown 格式可直接贴。
+杈撳嚭鍚屾椂鍐?`/root/vpsprobe-YYYYmmdd-HHMM.md`锛孧arkdown 鏍煎紡鍙洿鎺ヨ创銆?
+## 璇存槑
 
-## 说明
+- **ping0.cc 鏈変汉鏈洪獙璇?*锛圕F Turnstile + 闃块噷浜戞粦鍧楋級锛岃剼鏈棤娉曠洿鎺ヨ皟鐢紱绾噣搴︾敤 DNSBL + ip-api + ipinfo 缁勫悎鍒ゅ畾锛岀粨灏炬墦鍗?ping0 閾炬帴渚涙墜鍔ㄥ鏍?- ICMP 涓嶅彲杈剧殑鐩爣涓嶅弬涓庝涪鍖呯粺璁★紝閬垮厤鎶娿€岀 ping銆嶈鍒ゆ垚銆岀嚎璺樊銆?- 鍏ョ珯 25 绔彛鑴氭湰鏃犳硶鑷祴锛岄渶浠庡閮?telnet 鎴栫敤 mxtoolbox 楠岃瘉
 
-- **ping0.cc 有人机验证**（CF Turnstile + 阿里云滑块），脚本无法直接调用；纯净度用 DNSBL + ip-api + ipinfo 组合判定，结尾打印 ping0 链接供手动复核
-- ICMP 不可达的目标不参与丢包统计，避免把「禁 ping」误判成「线路差」
-- 入站 25 端口脚本无法自测，需从外部 telnet 或用 mxtoolbox 验证
+## 閫傞厤骞冲彴
 
-## 适配平台
-
-Debian / Ubuntu 优先（自动 apt 装 sysbench、iputils-ping）。CentOS / Alma 需手动装 `sysbench iputils jq`。
-
-## 自定义
-
-脚本顶部 `CONFIG 区` 集中了所有可调项：
-
+Debian / Ubuntu 浼樺厛锛堣嚜鍔?apt 瑁?sysbench銆乮putils-ping锛夈€侰entOS / Alma 闇€鎵嬪姩瑁?`sysbench iputils jq`銆?
+## 鑷畾涔?
+鑴氭湰椤堕儴 `CONFIG 鍖篳 闆嗕腑浜嗘墍鏈夊彲璋冮」锛?
 ```bash
-PING_TARGETS=(...)   # 延迟测试目标
-TCP_TARGETS=(...)    # TCP 握手目标
-SPEED_TARGETS=(...)  # 测速文件 URL
-DNSBL_ZONES=(...)    # 黑名单源
-PING_COUNT=10        # 默认采样数
-```
+PING_TARGETS=(...)   # 寤惰繜娴嬭瘯鐩爣
+TCP_TARGETS=(...)    # TCP 鎻℃墜鐩爣
+SPEED_TARGETS=(...)  # 娴嬮€熸枃浠?URL
+DNSBL_ZONES=(...)    # 榛戝悕鍗曟簮
+PING_COUNT=10        # 榛樿閲囨牱鏁?```
 
-新增检测项：照 `mod_xxx()` 结构写一个函数，在 `main()` 里调用即可。
-
+鏂板妫€娴嬮」锛氱収 `mod_xxx()` 缁撴瀯鍐欎竴涓嚱鏁帮紝鍦?`main()` 閲岃皟鐢ㄥ嵆鍙€?
 ## License
 
 MIT
